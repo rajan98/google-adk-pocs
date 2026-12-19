@@ -7,6 +7,11 @@ It contains multiple Proof-of-Concept (POC) agents, where each agent either:
 - Demonstrates a distinct ADK capability (e.g., custom tools, built-in tools, multi-agent workflows, callbacks, session state, memory, artifacts, streaming, MCP integration, evaluation), or
 - Builds incrementally on an earlier POC to layer in additional ADK functionality.
 
+### Collaboration & Learning Mode
+- This repository is for **hands-on learning** of ADK, not fast-forwarding development.
+- **Unless the user explicitly asks you to write or modify files**, do **not** create or edit POC code directly. Instead, guide the user with clear step-by-step instructions, sample code snippets, terminal commands (Windows PowerShell), and official ADK documentation references (`https://adk.dev` / `https://google.github.io/adk-docs/`).
+- Follow the 12-POC progression in [roadmap.md](./roadmap.md).
+
 ---
 
 ## Repository Structure & Conventions
@@ -52,7 +57,9 @@ Recommended layout for each POC:
 
 4. **Model Configuration**
    - Keep model selection easy to update (e.g., via an environment variable with a sensible default or a top-level constant in `agent.py`).
-   - For local open-weight models via Ollama (such as `qwen3:4b`), use `LiteLlm(model="ollama_chat/<model_name>")` from `google.adk.models.lite_llm` and set `OLLAMA_API_BASE=http://localhost:11434` in `.env`. Always use the `ollama_chat/` prefix rather than `ollama/`.
+   - For local open-weight models via Ollama (default: `qwen3:4b` on GPU), use `LiteLlm(model="ollama_chat/<model_name>")` from `google.adk.models.lite_llm` and set `OLLAMA_API_BASE=http://localhost:11434` in `.env`. Always use the `ollama_chat/` prefix rather than `ollama/`.
+   - Keep tool docstrings crisp and concise so they do not bloat the `qwen3:4b` context window.
+   - **ADK Version:** This repo uses **ADK 2.x** (`google-adk>=2.17`). Prefer ADK 2.0 `Workflow` graph APIs over deprecated ADK 1 `SequentialAgent` / `ParallelAgent` / `LoopAgent` when building workflows.
 
 5. **Code Quality**
    - Keep `agent.py` readable: separate long instructions into `prompts.py` and complex tools into `tools.py` when a POC grows beyond a minimal example.
@@ -83,28 +90,35 @@ When asked to add a new agent or explore a new ADK feature:
 
 ---
 
-## Common Commands
+## Environment & Common Commands
 
-Run from the repository root (with your Python virtual environment activated):
+Dependencies are managed with **`uv`** (`pyproject.toml` + `uv.lock`) in a shared `.venv/` at the repository root (OS: Windows, PowerShell).
 
-```bash
+Run from the repository root using `uv run` (or after activating `.\.venv\Scripts\Activate.ps1`):
+
+```powershell
+# Add a new dependency or optional extra (e.g., db, eval, a2a)
+uv add <package_name>
+
 # Launch the ADK Dev UI (discovers all agent folders in the repo)
-adk web
+uv run adk web
 
 # Run a specific agent in the terminal
-adk run <poc_name>
+uv run adk run <poc_name>
 
 # Start the ADK API server
-adk api_server
+uv run adk api_server
 
 # Run evaluations (for POCs with eval sets)
-adk eval <poc_name> <eval_set_path>
+uv run adk eval <poc_name> <eval_set_path>
 ```
 
 ---
 
-## POC Index
+## POC Index & Roadmap
 
-| Directory | ADK Functionality | Model / Setup |
-| --- | --- | --- |
-| `poc_01_basics_local_agent/` | Basic `Agent` setup (`root_agent`) with local open-weight model | `LiteLlm("ollama_chat/qwen3:4b")` |
+Full 12-POC learning plan: [roadmap.md](./roadmap.md)
+
+| Directory | ADK Functionality | Model / Setup | Status |
+| --- | --- | --- | --- |
+| `poc_01_basics_local_agent/` | Basic `Agent` setup (`root_agent`) with local open-weight model | `LiteLlm("ollama_chat/qwen3:4b")` | Working (`adk run` / `adk web`) |
