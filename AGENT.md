@@ -122,3 +122,4 @@ Full 12-POC learning plan: [roadmap.md](./roadmap.md)
 | Directory | ADK Functionality | Model / Setup | Status |
 | --- | --- | --- | --- |
 | `poc_01_basics_local_agent/` | Basic `Agent` setup (`root_agent`) with local open-weight model | `LiteLlm("ollama_chat/qwen3:4b")` | Working (`adk run` / `adk web`) |
+| `poc_02_tools_schema/` | Function tools, `ToolContext` (`temp:` state), `output_schema` + `output_key` | `LiteLlm("ollama_chat/qwen2.5:3b")` | Working (`adk run` / `adk web`) |
