@@ -1,0 +1,59 @@
+{
+    "eval_set_id": "postmortem_artifacts_tier1",
+    "name": "Postmortem Artifacts Tier-1 Eval",
+    "description": "Verifies saving a Markdown artifact and listing saved reports.",
+    "eval_cases": [
+        {
+            "eval_id": "save_and_list_report",
+            "conversation": [
+                {
+                    "invocation_id": "inv-1",
+                    "user_content": {
+                        "parts": [
+                            {
+                                "text": "Save a report named postmortem_auth.md titled 'Auth Timeout' with summary '504 errors on login' and root cause 'Redis pool exhausted'"
+                            }
+                        ],
+                        "role": "user"
+                    },
+                    "intermediate_data": {
+                        "tool_uses": [
+                            {
+                                "name": "save_incident_report",
+                                "args": {
+                                    "filename": "postmortem_auth.md",
+                                    "title": "Auth Timeout",
+                                    "summary": "504 errors on login",
+                                    "root_cause": "Redis pool exhausted"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "invocation_id": "inv-2",
+                    "user_content": {
+                        "parts": [
+                            {
+                                "text": "List saved reports"
+                            }
+                        ],
+                        "role": "user"
+                    },
+                    "intermediate_data": {
+                        "tool_uses": [
+                            {
+                                "name": "list_saved_reports",
+                                "args": {}
+                            }
+                        ]
+                    }
+                }
+            ],
+            "session_input": {
+                "app_name": "poc_05_memory_artifacts",
+                "user_id": "eval_user"
+            }
+        }
+    ]
+}
