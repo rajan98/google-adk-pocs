@@ -69,3 +69,30 @@ async def read_saved_report(
         "version": version if version is not None else "latest",
         "content": content,
     }
+
+async def recall_past_incidents(query: str, tool_context: ToolContext) -> dict:
+    """Search cross-session long-term memory for past incidents or fixes.
+
+    Args:
+        query: Keywords describing the incident, service, or root cause.
+    """
+    response = await tool_context.search_memory(query=query)
+    matches = []
+    for entry in response.memories:
+        text = ""
+        if entry.content and entry.content.parts:
+            text = " ".join(p.text for p in entry.content.parts if p.text)
+        matches.append(
+            {
+                "author": entry.author,
+                "timestamp": entry.timestamp,
+                "text": text,
+            }
+        )
+
+    return {
+        "status": "success",
+        "query": query,
+        "match_count": len(matches),
+        "matches": matches,
+    }
