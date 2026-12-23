@@ -1,7 +1,7 @@
 from google.adk import Agent
 from google.adk.models import LiteLlm
 
-from poc_04_persistent_sessions.tools import (
+from .tools import (
     record_quiz_result,
     set_user_preference,
 )

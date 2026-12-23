@@ -1,5 +1,7 @@
 # Google ADK Learning Roadmap (POCs 1–12)
 
+> **Cross-Cutting Practice (POC 4+):** Starting from POC 4, each POC includes a lightweight side-by-side `evals/` suite (`adk eval`) so evaluation criteria, tool-trajectory checks, and efficiency metrics are learned gradually rather than deferred until POC 12.
+
 ## Phase 1: Single-Agent Foundations (POCs 1–3)
 
 ### POC 1 — Minimal Root Agent & Event Loop

@@ -1,0 +1,61 @@
+{
+    "eval_set_id": "study_tutor_tier1",
+    "name": "Study Tutor Tier-1 Tool Trajectory",
+    "description": "Verifies deterministic tool calls for user preferences and session quiz logging.",
+    "eval_cases": [
+        {
+            "eval_id": "set_preferences_and_record_quiz",
+            "conversation": [
+                {
+                    "invocation_id": "inv-1",
+                    "user_content": {
+                        "parts": [
+                            {
+                                "text": "Set my difficulty to beginner and study style to examples"
+                            }
+                        ],
+                        "role": "user"
+                    },
+                    "intermediate_data": {
+                        "tool_uses": [
+                            {
+                                "name": "set_user_preference",
+                                "args": {
+                                    "difficulty": "beginner",
+                                    "study_style": "examples"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "invocation_id": "inv-2",
+                    "user_content": {
+                        "parts": [
+                            {
+                                "text": "Record my quiz result on ADK State: 4 out of 5"
+                            }
+                        ],
+                        "role": "user"
+                    },
+                    "intermediate_data": {
+                        "tool_uses": [
+                            {
+                                "name": "record_quiz_result",
+                                "args": {
+                                    "topic": "ADK State",
+                                    "score": 4,
+                                    "total": 5
+                                }
+                            }
+                        ]
+                    }
+                }
+            ],
+            "session_input": {
+                "app_name": "poc_04_persistent_sessions",
+                "user_id": "eval_user"
+            }
+        }
+    ]
+}
