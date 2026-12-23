@@ -1,5 +1,6 @@
 from google.adk import Agent
 from google.adk.models import LiteLlm
+from google.adk.tools import FunctionTool
 
 from poc_03_callbacks_guardrails.callbacks import (
     audit_agent_end,
@@ -25,7 +26,10 @@ root_agent = Agent(
         "`restart_service` when asked to restart a service. "
         "Always report tool results clearly and concisely."
     ),
-    tools=[fetch_service_logs, restart_service],
+    tools=[
+        fetch_service_logs,
+        FunctionTool(restart_service, require_confirmation=True),
+    ],
     before_agent_callback=audit_agent_start,
     after_agent_callback=audit_agent_end,
     before_model_callback=[log_model_call, block_banned_keywords],
