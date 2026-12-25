@@ -1,0 +1,54 @@
+{
+    "eval_set_id": "multi_agent_routing_tier1",
+    "name": "Multi-Agent Coordinator Routing Eval",
+    "description": "Verifies ops_coordinator delegates Slack formatting to AgentTool and status checks to lookup_specialist.",
+    "eval_cases": [
+        {
+            "eval_id": "route_formatter_and_lookup",
+            "conversation": [
+                {
+                    "invocation_id": "inv-1",
+                    "user_content": {
+                        "parts": [
+                            {
+                                "text": "Format a Slack alert for auth-gateway being down with high severity and 502 errors"
+                            }
+                        ],
+                        "role": "user"
+                    },
+                    "intermediate_data": {
+                        "tool_uses": [
+                            {
+                                "name": "slack_formatter_agent",
+                                "args": {}
+                            }
+                        ]
+                    }
+                },
+                {
+                    "invocation_id": "inv-2",
+                    "user_content": {
+                        "parts": [
+                            {
+                                "text": "What is the status of cache-worker?"
+                            }
+                        ],
+                        "role": "user"
+                    },
+                    "intermediate_data": {
+                        "tool_uses": [
+                            {
+                                "name": "lookup_specialist",
+                                "args": {}
+                            }
+                        ]
+                    }
+                }
+            ],
+            "session_input": {
+                "app_name": "poc_06_multi_agent",
+                "user_id": "eval_user"
+            }
+        }
+    ]
+}
